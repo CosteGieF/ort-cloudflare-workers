@@ -1,0 +1,16 @@
+name = "ort-worker-example"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+# ── Required: tell wrangler how to handle .wasm and .onnx files ──────────────
+# Without these rules, wrangler will reject the imports at deploy time.
+#
+# CompiledWasm: import gives a WebAssembly.Module (pre-compiled, no WebAssembly.compile() call)
+# Data:         import gives an ArrayBuffer (raw file bytes)
+[[rules]]
+type = "CompiledWasm"
+globs = ["**/*.wasm"]
+
+[[rules]]
+type = "Data"
+globs = ["**/*.onnx"]
